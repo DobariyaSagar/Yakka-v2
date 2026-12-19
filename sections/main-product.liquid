@@ -228,6 +228,79 @@
                       </div>
                     </details>
                   </div>
+                {%- when 'product_accordions' -%}
+                  {%- assign accordion_items = product.metafields.custom.accordion_tabs.value -%}
+                  {%- if accordion_items != blank -%}
+                    {%- assign allowed_icons = 'apple,banana,bottle,box,carrot,chat_bubble,check_mark,clipboard,dairy,dairy_free,dryer,eye,fire,gluten_free,heart,iron,leaf,leather,lightning_bolt,lipstick,lock,map_pin,nut_free,pants,paw_print,pepper,perfume,plane,plant,price_tag,question_mark,recycle,return,ruler,serving_dish,shirt,shoe,silhouette,snowflake,star,stopwatch,truck,washing'
+                      | split: ','
+                    -%}
+                    <div class="product-accordions" {{ block.shopify_attributes }}>
+                      {%- for item in accordion_items -%}
+                        {%- assign item_icon = item.icon.value
+                          | default: 'none'
+                          | strip
+                          | downcase
+                          | replace: ' ', '_'
+                          | replace: '-', '_'
+                        -%}
+                        {%- unless allowed_icons contains item_icon -%}
+                          {%- assign item_icon = 'none' -%}
+                        {%- endunless -%}
+                        <div class="product__accordion accordion quick-add-hidden">
+                          <details
+                            id="Details-{{ block.id }}-{{ forloop.index }}-{{ section.id }}"
+                            {% if forloop.first and block.settings.open_first %}
+                              open
+                            {% endif %}
+                          >
+                            <summary>
+                              <div class="summary__title">
+                                {% render 'icon-accordion', icon: item_icon %}
+                                <h2 class="h4 accordion__title inline-richtext">
+                                  {{ item.title.value | escape }}
+                                </h2>
+                              </div>
+                              {{- 'icon-caret.svg' | inline_asset_content -}}
+                            </summary>
+                            <div
+                              class="accordion__content rte"
+                              id="ProductAccordion-{{ block.id }}-{{ forloop.index }}-{{ section.id }}"
+                            >
+                              {{ item.content | metafield_tag }}
+                            </div>
+                          </details>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                {%- when 'notice' -%}
+                  {%- if block.settings.text != blank -%}
+                    {%- style -%}
+                      #Notice-{{ block.id }} {
+                        background-color: {{ block.settings.background_color }};
+                        border-left: 4px solid {{ block.settings.border_color }};
+                        color: {{ block.settings.text_color }};
+                        border-radius: 6px;
+                        padding: 1.2rem 1.6rem;
+                        margin-top: 1.6rem;
+                        font-size: 1.4rem;
+                        line-height: 1.6;
+                        letter-spacing: 0.02em;
+                      }
+                      #Notice-{{ block.id }} .product-notice__text,
+                      #Notice-{{ block.id }} .product-notice__text p,
+                      #Notice-{{ block.id }} .product-notice__text strong {
+                        color: inherit;
+                        margin: 0;
+                      }
+                      #Notice-{{ block.id }} .product-notice__text p + p {
+                        margin-top: 0.8rem;
+                      }
+                    {%- endstyle -%}
+                    <div id="Notice-{{ block.id }}" class="product-notice" {{ block.shopify_attributes }}>
+                      <div class="product-notice__text rte">{{ block.settings.text }}</div>
+                    </div>
+                  {%- endif -%}
                 {%- when 'quantity_selector' -%}
                   <div
                     id="Quantity-Form-{{ section.id }}"
@@ -1219,6 +1292,53 @@
           "type": "page",
           "id": "page",
           "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
+        }
+      ]
+    },
+    {
+      "type": "product_accordions",
+      "name": "Product accordions (metafield)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the tabs selected in each product's metafield custom.accordion_tabs (list of 'Product accordion' metaobjects with fields: title, icon, content). Nothing shows if a product has none."
+        },
+        {
+          "type": "checkbox",
+          "id": "open_first",
+          "label": "Open first tab by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "notice",
+      "name": "Notice box",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p><strong>PUBLIC NOTICE - BEWARE OF FAKES:</strong> Tradie Essentials™ is the original creator of the Tradie TuckerBox™, This is the only official online site to buy from - Thank you for your support!</p>"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#fde4e6"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Left border color",
+          "default": "#e8838f"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#121212"
         }
       ]
     },
