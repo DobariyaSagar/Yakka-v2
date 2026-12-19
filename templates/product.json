@@ -55,6 +55,21 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "product_accordions": {
+          "type": "product_accordions",
+          "settings": {
+            "open_first": false
+          }
+        },
+        "notice": {
+          "type": "notice",
+          "settings": {
+            "text": "<p><strong>PUBLIC NOTICE - BEWARE OF FAKES:</strong> Tradie Essentials™ is the original creator of the Tradie TuckerBox™, This is the only official online site to buy from - Thank you for your support!</p>",
+            "background_color": "#fde4e6",
+            "border_color": "#e8838f",
+            "text_color": "#121212"
+          }
         }
       },
       "block_order": [
@@ -65,6 +80,8 @@
         "quantity_selector",
         "description",
         "buy_buttons",
+        "product_accordions",
+        "notice",
         "share"
       ],
       "settings": {
