@@ -51,6 +51,7 @@
         },
         "collapsible_tab_RqdaPe": {
           "type": "collapsible_tab",
+          "disabled": true,
           "settings": {
             "heading": "50% OFF EARLY BLACK FRIDAY SALE",
             "icon": "price_tag",
