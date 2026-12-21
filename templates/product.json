@@ -32,8 +32,8 @@
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle",
-            "swatch_use_variant_image": false,
-            "swatch_variant_image_options": "Color, Colour",
+            "swatch_use_variant_image": true,
+            "swatch_variant_image_options": "Color, Colour{{ product.metafields.shopify[\"color-pattern\"] | metafield_text: field: 'label' }}",
             "swatch_1_value": "",
             "swatch_1_svg": "",
             "swatch_2_value": "",
