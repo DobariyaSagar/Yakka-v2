@@ -21,9 +21,15 @@
 -%}
 
 {%- for value in option.values -%}
+  {%- capture custom_swatch -%}
+    {%- render 'custom-swatch-value', value: value, option: option, block: block -%}
+  {%- endcapture -%}
   {%- liquid
+    assign custom_swatch = custom_swatch | strip
     assign swatch_focal_point = null
-    if value.swatch.image
+    if custom_swatch != blank
+      assign swatch_value = custom_swatch
+    elsif value.swatch.image
       assign image_url = value.swatch.image | image_url: width: 50
       assign swatch_value = 'url(' | append: image_url | append: ')'
       assign swatch_focal_point = value.swatch.image.presentation.focal_point
@@ -73,6 +79,7 @@
       name: input_name,
       value: escaped_value,
       swatch: value.swatch,
+      custom_swatch: custom_swatch,
       product_form_id: product_form_id,
       checked: value.selected,
       visually_disabled: option_disabled,

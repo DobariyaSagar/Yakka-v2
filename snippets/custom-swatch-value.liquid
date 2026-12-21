@@ -1,0 +1,60 @@
+{% comment %}
+  Outputs a CSS background value (e.g. url(...)) for a custom swatch, or nothing.
+  Sources (first match wins):
+  1. Variant picker block "Custom swatch" slots matched by option value name (SVG code, then image)
+  2. Variant image, when "Use variant image as swatch" is enabled for this option name
+
+  Accepts:
+  - value: {ProductOptionValueDrop} option value
+  - option: {ProductOptionDrop} the option the value belongs to
+  - block: {Object} variant picker block
+
+  Usage:
+  {%- capture custom_swatch -%}{% render 'custom-swatch-value', value: value, option: option, block: block %}{%- endcapture -%}
+{% endcomment %}
+{%- liquid
+  assign result = ''
+  assign value_key = value | append: '' | strip | downcase
+
+  for i in (1..8)
+    assign key_value = 'swatch_' | append: i | append: '_value'
+    assign slot_name = block.settings[key_value] | append: '' | strip | downcase
+    if slot_name == blank or slot_name != value_key
+      continue
+    endif
+
+    assign key_svg = 'swatch_' | append: i | append: '_svg'
+    assign key_image = 'swatch_' | append: i | append: '_image'
+    assign slot_svg = block.settings[key_svg] | strip
+    assign slot_image = block.settings[key_image]
+
+    if slot_svg != blank
+      assign encoded_svg = slot_svg | strip_newlines | url_encode | replace: '+', '%20'
+      assign result = 'url(data:image/svg+xml,' | append: encoded_svg | append: ')'
+    elsif slot_image != blank
+      assign image_url = slot_image | image_url: width: 100
+      assign result = 'url(' | append: image_url | append: ')'
+    endif
+    break
+  endfor
+
+  if result == blank and block.settings.swatch_use_variant_image
+    assign option_key = option.name | strip | downcase
+    assign allowed_options = block.settings.swatch_variant_image_options | default: 'Color' | downcase | split: ','
+    assign option_allowed = false
+    for allowed in allowed_options
+      assign allowed_key = allowed | strip
+      if allowed_key == option_key
+        assign option_allowed = true
+        break
+      endif
+    endfor
+
+    if option_allowed and value.variant.featured_image
+      assign image_url = value.variant.featured_image | image_url: width: 100
+      assign result = 'url(' | append: image_url | append: ')'
+    endif
+  endif
+
+  echo result
+-%}

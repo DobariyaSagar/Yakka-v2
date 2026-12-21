@@ -24,6 +24,19 @@
     {%- for option in product.options_with_values -%}
       {%- liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign selected_custom_swatch = ''
+        for value in option.values
+          capture value_custom_swatch
+            render 'custom-swatch-value', value: value, option: option, block: block
+          endcapture
+          assign value_custom_swatch = value_custom_swatch | strip
+          if value_custom_swatch != blank
+            assign swatch_count = swatch_count | plus: 1
+            if value.selected
+              assign selected_custom_swatch = value_custom_swatch
+            endif
+          endif
+        endfor
         assign picker_type = block.settings.picker_type
 
         if swatch_count > 0 and block.settings.swatch_shape != 'none'
@@ -70,7 +83,11 @@
                 data-selected-value
                 class="dropdown-swatch"
               >
-                {% render 'swatch', swatch: option.selected_value.swatch, shape: block.settings.swatch_shape %}
+                {% render 'swatch',
+                  swatch: option.selected_value.swatch,
+                  shape: block.settings.swatch_shape,
+                  custom_swatch: selected_custom_swatch
+                %}
               </span>
             {%- endif -%}
             <select
