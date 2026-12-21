@@ -31,7 +31,25 @@
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
-            "swatch_shape": "none"
+            "swatch_shape": "circle",
+            "swatch_use_variant_image": false,
+            "swatch_variant_image_options": "Color, Colour",
+            "swatch_1_value": "",
+            "swatch_1_svg": "",
+            "swatch_2_value": "",
+            "swatch_2_svg": "",
+            "swatch_3_value": "",
+            "swatch_3_svg": "",
+            "swatch_4_value": "",
+            "swatch_4_svg": "",
+            "swatch_5_value": "",
+            "swatch_5_svg": "",
+            "swatch_6_value": "",
+            "swatch_6_svg": "",
+            "swatch_7_value": "",
+            "swatch_7_svg": "",
+            "swatch_8_value": "",
+            "swatch_8_svg": ""
           }
         },
         "quantity_selector": {
